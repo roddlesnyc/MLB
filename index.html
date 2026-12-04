@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apartment 114 | Floor plan</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #273832; background: #f3f2ed; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    header { background: #1c302a; color: #f8f6ee; padding: 27px clamp(20px, 4vw, 56px); display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a7c3ad; }
+    h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(29px, 4vw, 42px); margin: 5px 0 0; }
+    header p { color: #c4d2c8; font-size: 13px; margin: 0 0 5px; }
+    main { padding: 25px clamp(16px, 4vw, 56px) 50px; max-width: 1800px; margin: auto; }
+    .intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .intro p { margin: 0; color: #63726a; font-size: 14px; line-height: 1.5; }
+    .badge { flex: none; background: #e4e9dc; color: #4a6650; border-radius: 30px; font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 9px 13px; text-transform: uppercase; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+    .card { background: #fff; border: 1px solid #e1e4dc; border-radius: 12px; box-shadow: 0 3px 14px #233c2c08; }
+    .plan-head { display: flex; align-items: center; justify-content: space-between; padding: 19px 22px; border-bottom: 1px solid #edf0ea; gap: 12px; }
+    h2 { font-size: 16px; margin: 0; }
+    .subtle { color: #7d8b81; font-size: 12px; }
+    .canvas { overflow: auto; padding: 10px 12px 0; background: #fcfcf9; }
+    svg { display: block; width: 100%; min-width: 600px; height: auto; touch-action: none; }
+    .plan-foot { display: flex; flex-wrap: wrap; gap: 15px; padding: 14px 22px 18px; font-size: 12px; color: #68796d; }
+    .room-measurements { border-top: 1px solid #edf0ea; padding: 16px 22px; color: #52635a; font-size: 12px; line-height: 1.6; }
+    .room-measurements h3 { margin: 0 0 7px; color: #273832; font-size: 13px; }
+    .room-measurements p { margin: 3px 0; }
+    .key { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 13px; height: 13px; border: 1px solid #8e9a8d; background: #e4e9de; border-radius: 2px; }
+    .swatch.window { background: #a9d0ce; }
+    .swatch.furniture { background: #d3b99a; }
+    aside { display: grid; gap: 16px; }
+    .panel { padding: 20px; }
+    .panel h2 { margin-bottom: 5px; }
+    .panel p { color: #738178; font-size: 12px; line-height: 1.5; margin: 0 0 15px; }
+    label { display: block; color: #52635a; font-weight: 600; font-size: 11px; margin-bottom: 6px; }
+    select, input { width: 100%; border: 1px solid #dce2da; border-radius: 6px; padding: 9px; color: #263b30; background: #fff; }
+    input:focus, select:focus, button:focus-visible { outline: 2px solid #82a893; outline-offset: 2px; }
+    .field { margin-top: 12px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .button { border: 1px solid #d6dfd5; border-radius: 6px; background: white; color: #344c3c; padding: 10px 12px; font-size: 12px; font-weight: 700; }
+    .button.primary { background: #365b48; border-color: #365b48; color: white; }
+    .button:hover { filter: brightness(.96); }
+    .button:disabled { opacity: .45; cursor: not-allowed; }
+    .full { width: 100%; margin-top: 12px; }
+    .buttons { display: flex; gap: 8px; margin-top: 12px; }
+    .buttons > * { flex: 1; }
+    .small-note { margin-top: 12px !important; margin-bottom: 0 !important; }
+    .notice { margin-top: 20px; padding: 16px 19px; background: #f0ede3; border-left: 3px solid #b7a16d; font-size: 12px; line-height: 1.6; color: #625e4f; }
+    .notice strong { color: #47473c; }
+    .notice a { color: #395d4a; }
+    #status { min-height: 18px; margin-top: 10px; color: #627568; font-size: 12px; }
+    .wall { stroke: #344a3d; stroke-width: 2; fill: none; stroke-linecap: square; }
+    .opening { stroke: #91bfc0; stroke-width: 3; }
+    .fixture { fill: #e6ebe2; stroke: #9caa9b; stroke-width: .8; }
+    .fixture-label { fill: #647869; font-size: 5px; text-anchor: middle; }
+    .room-label { fill: #73847a; font-size: 6px; letter-spacing: 1.1px; text-anchor: middle; }
+    .room-sub { fill: #9ba99d; font-size: 4px; text-anchor: middle; }
+    .dimension { fill: #5d7468; font-size: 4.5px; text-anchor: middle; }
+    .dim-line { stroke: #a9bab0; stroke-width: .45; }
+    .usable-outline { fill: none; stroke: #89a896; stroke-width: .6; stroke-dasharray: 3 2; pointer-events: none; }
+    .furniture-piece { cursor: grab; }
+    .furniture-piece:active { cursor: grabbing; }
+    .furniture-piece rect { fill: #d8c0a3; stroke: #9a7959; stroke-width: 1; }
+    .furniture-piece.selected rect { stroke: #2f674f; stroke-width: 2; }
+    .furniture-piece text { fill: #5d4935; font-size: 4px; text-anchor: middle; pointer-events: none; }
+    @media (max-width: 950px) { .layout { grid-template-columns: 1fr; } aside { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { header { align-items: start; flex-direction: column; } .intro { align-items: start; flex-direction: column; } aside { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><div class="eyebrow">A space to make your own</div><h1>Apartment 114</h1></div>
+    <p>Floor plan &amp; furniture studio</p>
+  </header>
+  <main>
+    <div class="intro">
+      <p>Plan the possibilities. Add a piece, then drag it into place on the floor plan.</p>
+      <span class="badge">Measurements in inches</span>
+    </div>
+    <div class="layout">
+      <section class="card" aria-label="Interactive apartment floor plan">
+        <div class="plan-head"><div><h2>The floor plan</h2><span class="subtle">Top-down view · approximate layout</span></div><span class="subtle">Drag furniture to move</span></div>
+        <div class="canvas">
+          <svg id="plan" viewBox="-25 -28 492 332" role="group" aria-labelledby="planTitle planDescription">
+            <title id="planTitle">Apartment 114 floor plan</title>
+            <desc id="planDescription">Approximate apartment layout, based on the provided floor plan and kitchen detail. Furniture is movable; edit its measurements using the controls.</desc>
+            <defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M 12 0 L 0 0 0 12" fill="none" stroke="#edf0e9" stroke-width=".35"/></pattern></defs>
+            <rect x="0" y="0" width="441.5" height="273.5" fill="#fafbf7"/>
+            <rect x="0" y="0" width="441.5" height="273.5" fill="url(#grid)"/>
+            <g id="architecture"></g>
+            <g id="furniture"></g>
+            <g aria-hidden="true">
+              <line class="dim-line" x1="0" y1="286" x2="441.5" y2="286"/>
+              <line class="dim-line" x1="0" y1="282" x2="0" y2="290"/><line class="dim-line" x1="441.5" y1="282" x2="441.5" y2="290"/>
+              <text class="dimension" x="220.75" y="293">36′ 9½″ overall · derived from sketch segments</text>
+              <line class="dim-line" x1="453" y1="0" x2="453" y2="273.5"/>
+              <line class="dim-line" x1="449" y1="0" x2="457" y2="0"/><line class="dim-line" x1="449" y1="273.5" x2="457" y2="273.5"/>
+              <text class="dimension" transform="translate(460 136.75) rotate(90)">22′ 9½″ overall</text>
+              <text class="dimension" x="383" y="-10">13′ kitchen wall (sketch)</text>
+              <text class="dimension" x="355" y="119">Island: 72½″ × 38″</text>
+              <text class="dimension" x="96.75" y="280">91½″ window</text>
+              <text class="dimension" x="279.5" y="280">76″ slider</text>
+              <text class="dimension" x="378.5" y="280">34″ window</text>
+            </g>
+          </svg>
+        </div>
+        <div class="plan-foot"><span class="key"><span class="swatch"></span> Fixed features</span><span class="key"><span class="swatch window"></span> Windows &amp; slider</span><span class="key"><span class="swatch furniture"></span> Your furniture</span><span>Grid: 12″ × 12″</span></div>
+        <div class="room-measurements">
+          <h3>Room dimensions</h3>
+          <p><strong>Bedroom:</strong> 18′ 10″ wide in the sketch; approximately 12′ 11″ deep at the closet wall in this plan. The room is irregular.</p>
+          <p><strong>Walk-in closet:</strong> approximately 7′ 2″ × 9′ 11″, based on the drawn walls.</p>
+          <p><strong>Living / dining:</strong> approximately 18′ 4″ × 14′ of open floor in the dashed rectangle, excluding the drawn kitchen and island. The rectangle includes circulation space; it does not account for furniture, door swings or required clearances.</p>
+          <p>Approximate dimensions are derived from the illustrative layout, rounded to the nearest inch—not measured room dimensions. Verify on site.</p>
+        </div>
+      </section>
+      <aside>
+        <section class="card panel">
+          <h2>Add furniture</h2>
+          <p>Choose a starting size; you can customize it after adding.</p>
+          <label for="preset">Furniture type</label>
+          <select id="preset">
+            <option value="sofa">Sofa · 84″ × 36″</option>
+            <option value="queen">Queen bed · 60″ × 80″</option>
+            <option value="king">King bed · 76″ × 80″</option>
+            <option value="table">Dining table · 60″ × 36″</option>
+            <option value="desk">Desk · 48″ × 24″</option>
+            <option value="chair">Chair · 30″ × 30″</option>
+            <option value="custom">Custom piece · 36″ × 36″</option>
+          </select>
+          <button id="add" class="button primary full">+ Add to plan</button>
+        </section>
+        <section class="card panel">
+          <h2>Selected piece</h2>
+          <p id="selection-help">Select a piece to edit its size and position.</p>
+          <fieldset id="editor" disabled style="border:0; padding:0; margin:0">
+            <div class="field"><label for="name">Name</label><input id="name" maxlength="40" type="text"></div>
+            <div class="row"><div class="field"><label for="width">Width (in)</label><input id="width" type="number" min="1" max="441.5" step="0.5"></div><div class="field"><label for="depth">Depth (in)</label><input id="depth" type="number" min="1" max="273.5" step="0.5"></div></div>
+            <div class="row"><div class="field"><label for="x">Left (in)</label><input id="x" type="number" min="0" step="0.5"></div><div class="field"><label for="y">Top (in)</label><input id="y" type="number" min="0" step="0.5"></div></div>
+            <div class="buttons"><button id="rotate" class="button" type="button">Rotate 90°</button><button id="remove" class="button" type="button">Remove</button></div>
+          </fieldset>
+          <p class="small-note">Positions are measured from the top-left corner. Pieces may overlap walls or fixtures; check clearances yourself.</p>
+        </section>
+        <section class="card panel">
+          <h2>Keep your plan</h2>
+          <p>Changes save in this browser on this device. Export an HTML snapshot to share your current furniture on GitHub Pages; visitors’ edits stay on their own devices.</p>
+          <button id="export-html" class="button primary full" type="button">Export shareable HTML</button>
+          <div class="buttons"><button id="export" class="button" type="button">Export JSON</button><button id="import" class="button" type="button">Import JSON</button></div>
+          <p class="small-note">To update the shared plan, export again and replace the published HTML. The source PDF links are excluded from the shared copy.</p>
+          <input id="file" type="file" accept=".json,application/json" hidden>
+          <div id="status" role="status" aria-live="polite"></div>
+        </section>
+      </aside>
+    </div>
+    <div class="notice"><strong>Planning reference, not a construction drawing.</strong> The overall width is the sum of the bottom-wall segments in the sketch. Interior wall, door, window and fixture positions are approximations, not verified measurements. The kitchen detail specifies a 117″ run, 96″ return and 72½″ × 38″ island; its cabinet layout may differ from the rough sketch. Verify all dimensions, openings, clearances and ceiling heights on site before purchasing or creating a 3D model.
+      <br>Other sketch dimensions: bottom wall segments 51″, 91½″, 99″, 76″, 44″, 34″ and 46″; several interior door openings are marked 32″. The island sketch also notes a 16″ seating overhang.
+      <span id="source-links"><br>Sources: <a href="New%20floorplan-%2012.2022-%20WH%20114.pdf">floor plan sketch</a> and <a href="Kitchen%20layout-%20Finch-%20114.pdf">kitchen detail</a>.</span></div>
+  </main>
+  <script id="shared-furniture" type="application/json" data-snapshot="">[]</script>
+  <script>
+    'use strict';
+    const NS = 'http://www.w3.org/2000/svg';
+    const sharedFurniture = document.getElementById('shared-furniture');
+    const storageKey = 'apartment-114-furniture-v1' + (sharedFurniture.dataset.snapshot ? '-' + sharedFurniture.dataset.snapshot : '');
+    // Coordinates are inches from the upper-left corner; unlabeled placements are estimates.
+    const plan = {
+      units: 'inches', width: 441.5, depth: 273.5,
+      accuracy: 'Overall width is derived from sketch segments; interior placements are approximate and must be verified on site.',
+      walls: [
+        [0,0,240,0], [280,0,441.5,0], [441.5,0,441.5,273.5], [441.5,273.5,0,273.5], [0,273.5,0,0],
+        [86,0,86,119], [0,119,27,119], [62,119,136,119], [175,119,186,119],
+        [186,0,186,70], [186,70,240,70], [240,0,240,25], [240,49,240,70],
+        [186,119,198,137], [211,156,222,174], [222,174,222,273.5]
+      ],
+      openings: [
+        {name:'Bedroom window', kind:'window', x1:51, y1:273.5, x2:142.5, y2:273.5, width:91.5},
+        {name:'Living room slider', kind:'slider', x1:241.5, y1:273.5, x2:317.5, y2:273.5, width:76},
+        {name:'Living room window', kind:'window', x1:361.5, y1:273.5, x2:395.5, y2:273.5, width:34},
+        {name:'Entry door', kind:'door', x1:240, y1:0, x2:280, y2:0, width:40}
+      ],
+      fixtures: [
+        {name:'Coat closet', x:280, y:0, width:44.5, depth:30},
+        {name:'Fridge', x:324.5, y:0, width:36, depth:30},
+        {name:'Counter', x:360.5, y:0, width:81, depth:24},
+        {name:'Range', x:372.5, y:0, width:30, depth:24},
+        {name:'Cabinets', x:429.5, y:24, width:12, depth:72},
+        {name:'Island', x:318, y:68, width:72.5, depth:38},
+        {name:'Shower', x:148, y:0, width:38, depth:70},
+        {name:'Toilet', x:87, y:10, width:24, depth:16},
+        {name:'Vanity', x:86, y:40, width:20, depth:60},
+        {name:'W/D', x:189, y:43, width:24, depth:24}
+      ]
+    };
+    const presets = {
+      sofa: ['Sofa',84,36], queen: ['Queen bed',60,80], king: ['King bed',76,80],
+      table: ['Dining table',60,36], desk: ['Desk',48,24], chair: ['Chair',30,30], custom: ['Custom piece',36,36]
+    };
+    const $ = id => document.getElementById(id);
+    const svg = $('plan'), architecture = $('architecture'), furnitureLayer = $('furniture');
+    let pieces = [], selected = null, dragging = null;
+    function element(tag, attributes, parent, text) {
+      const node = document.createElementNS(NS, tag);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+      if (text !== undefined) node.textContent = text;
+      parent.appendChild(node);
+      return node;
+    }
+    function drawArchitecture() {
+      plan.fixtures.forEach(f => element('rect', {class:'fixture', x:f.x, y:f.y, width:f.width, height:f.depth}, architecture));
+      plan.fixtures.filter(f => f.name !== 'Counter').forEach(f => element('text', {class:'fixture-label', x:f.x+f.width/2, y:f.y+f.depth/2+1.5}, architecture, f.name));
+      plan.walls.forEach(([x1,y1,x2,y2]) => element('line', {class:'wall', x1,y1,x2,y2}, architecture));
+      plan.openings.filter(o => o.kind !== 'door').forEach(o => element('line', {class:'opening', x1:o.x1,y1:o.y1,x2:o.x2,y2:o.y2}, architecture));
+      element('path', {d:'M 240 0 L 265 25 M 240 40 A 40 40 0 0 0 280 0', fill:'none', stroke:'#a7b3a7', 'stroke-width':'.5'}, architecture);
+      element('rect', {class:'usable-outline', x:222, y:106, width:219.5, height:167.5}, architecture);
+      [['WALK-IN',43,56],['CLOSET',43,64],['BATH',120,96],['LAUNDRY',213,37],['KITCHEN',354,53],['BEDROOM',112,203],['LIVING / DINING',335,198]].forEach(([name,x,y]) => element('text', {class:'room-label',x,y}, architecture, name));
+      element('text', {class:'dimension',x:43,y:74}, architecture, '≈7′ 2″ × 9′ 11″');
+      element('text', {class:'dimension',x:112,y:213}, architecture, '18′ 10″ wide (sketch)');
+      element('text', {class:'dimension',x:112,y:221}, architecture, '≈12′ 11″ deep at closet wall');
+      element('text', {class:'dimension',x:335,y:208}, architecture, '≈18′ 4″ × 14′ open floor');
+      element('text', {class:'room-sub',x:355,y:97}, architecture, 'SINK / DISHWASHER');
+      element('text', {class:'dimension',x:260,y:-4}, architecture, '40″ entry');
+    }
+    function validPiece(p) {
+      return p && typeof p.id === 'string' && p.id.length > 0 && typeof p.name === 'string' && p.name.trim().length > 0 && p.name.length <= 40 &&
+        ['x','y','width','depth'].every(k => typeof p[k] === 'number' && Number.isFinite(p[k])) &&
+        p.width >= 1 && p.depth >= 1 && p.x >= 0 && p.y >= 0 && p.x + p.width <= plan.width && p.y + p.depth <= plan.depth;
+    }
+    function validPieces(value) {
+      return Array.isArray(value) && value.every(validPiece) && new Set(value.map(p => p.id)).size === value.length;
+    }
+    function status(message) { $('status').textContent = message; }
+    function save() {
+      try { localStorage.setItem(storageKey, JSON.stringify(pieces)); status('Saved in this browser.'); }
+      catch (error) { status('Could not save in this browser. Export JSON to keep your work.'); }
+    }
+    function updateEditor() {
+      const p = pieces.find(item => item.id === selected);
+      $('editor').disabled = !p;
+      $('selection-help').textContent = p ? 'Edit dimensions or drag the piece on the plan.' : 'Select a piece to edit its size and position.';
+      for (const key of ['name','width','depth','x','y']) $(key).value = p ? p[key] : '';
+    }
+    function render() {
+      furnitureLayer.replaceChildren();
+      for (const p of pieces) {
+        const group = element('g', {class:`furniture-piece${p.id === selected ? ' selected' : ''}`, 'data-id':p.id, tabindex:'0', role:'button', 'aria-label':`${p.name}, ${p.width} by ${p.depth} inches. Select to edit.`}, furnitureLayer);
+        element('rect', {x:p.x,y:p.y,width:p.width,height:p.depth,rx:1}, group);
+        element('text', {x:p.x+p.width/2,y:p.y+p.depth/2-1}, group, p.name);
+        element('text', {x:p.x+p.width/2,y:p.y+p.depth/2+5}, group, `${p.width}″ × ${p.depth}″`);
+      }
+      updateEditor();
+    }
+    function point(event) {
+      const p = svg.createSVGPoint(); p.x = event.clientX; p.y = event.clientY;
+      return p.matrixTransform(svg.getScreenCTM().inverse());
+    }
+    function clamp(value, max) { return Math.max(0, Math.min(max, value)); }
+    function round(value) { return Math.round(value * 2) / 2; }
+    function select(id) { selected = id; render(); }
+    svg.addEventListener('pointerdown', event => {
+      const group = event.target.closest('.furniture-piece');
+      if (!group) { select(null); return; }
+      event.preventDefault();
+      const p = pieces.find(item => item.id === group.dataset.id), at = point(event);
+      dragging = {id:p.id, dx:at.x-p.x, dy:at.y-p.y};
+      select(p.id);
+      svg.setPointerCapture(event.pointerId);
+    });
+    svg.addEventListener('pointermove', event => {
+      if (!dragging) return;
+      const p = pieces.find(item => item.id === dragging.id), at = point(event);
+      p.x = clamp(round(at.x-dragging.dx), plan.width-p.width);
+      p.y = clamp(round(at.y-dragging.dy), plan.depth-p.depth);
+      render();
+    });
+    function endDrag() { if (dragging) { dragging = null; save(); } }
+    svg.addEventListener('pointerup', endDrag);
+    svg.addEventListener('pointercancel', endDrag);
+    svg.addEventListener('keydown', event => {
+      const group = event.target.closest('.furniture-piece');
+      if (group && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); select(group.dataset.id); $('name').focus(); }
+    });
+    $('add').addEventListener('click', () => {
+      const [name,width,depth] = presets[$('preset').value];
+      const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      pieces.push({id,name,width,depth,x:round((plan.width-width)/2),y:round((plan.depth-depth)/2)});
+      selected = id; render(); save();
+    });
+    for (const key of ['name','width','depth','x','y']) {
+      $(key).addEventListener('change', () => {
+        const p = pieces.find(item => item.id === selected);
+        if (!p) return;
+        const value = key === 'name' ? $(key).value.trim() : Number($(key).value);
+        const candidate = {...p, [key]:value};
+        if ($(key).value.trim() === '' || !validPiece(candidate)) {
+          status('Invalid value: use a nonempty name and keep the piece within the apartment outline.');
+          updateEditor(); return;
+        }
+        Object.assign(p, candidate); render(); save();
+      });
+    }
+    $('rotate').addEventListener('click', () => {
+      const p = pieces.find(item => item.id === selected);
+      if (!p) return;
+      const width = p.depth, depth = p.width;
+      if (width > plan.width || depth > plan.depth) { status('This piece is too large to rotate within the apartment outline.'); return; }
+      p.x = clamp(round(p.x+(p.width-width)/2), plan.width-width);
+      p.y = clamp(round(p.y+(p.depth-depth)/2), plan.depth-depth);
+      p.width = width; p.depth = depth; render(); save();
+    });
+    $('remove').addEventListener('click', () => { pieces = pieces.filter(p => p.id !== selected); selected = null; render(); save(); });
+    function download(content, type, filename) {
+      const url = URL.createObjectURL(new Blob([content], {type}));
+      const link = document.createElement('a'); link.href = url; link.download = filename; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    $('export-html').addEventListener('click', () => {
+      const copy = document.documentElement.cloneNode(true);
+      const seed = copy.querySelector('#shared-furniture');
+      seed.dataset.snapshot = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      seed.textContent = JSON.stringify(pieces).replace(/</g, '\\u003c');
+      copy.querySelector('#architecture').replaceChildren();
+      copy.querySelector('#furniture').replaceChildren();
+      copy.querySelector('#status').textContent = '';
+      copy.querySelector('#source-links')?.remove();
+      download('<!doctype html>\n' + copy.outerHTML, 'text/html;charset=utf-8', 'index.html');
+      status('Shareable HTML exported with your current furniture.');
+    });
+    $('export').addEventListener('click', () => {
+      const data = {format:'apartment-114-plan', version:1, plan, furniture:pieces};
+      download(JSON.stringify(data,null,2), 'application/json', 'apartment-114-plan.json');
+      status('Plan exported.');
+    });
+    $('import').addEventListener('click', () => $('file').click());
+    $('file').addEventListener('change', async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (data.format !== 'apartment-114-plan' || data.version !== 1 || !validPieces(data.furniture)) throw new Error('Invalid plan file');
+        pieces = data.furniture.map(({id,name,x,y,width,depth}) => ({id,name,x,y,width,depth}));
+        selected = null; render(); save(); status('Furniture imported and saved. The current base floor plan is unchanged.');
+      } catch (error) { status('Could not import that file. Choose a valid apartment plan JSON export.'); }
+      event.target.value = '';
+    });
+    drawArchitecture();
+    try {
+      const initial = JSON.parse(sharedFurniture.textContent);
+      if (!validPieces(initial)) throw new Error('Invalid shared furniture');
+      pieces = initial;
+    } catch (error) { status('Shared furniture could not be loaded. Import a valid backup.'); }
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved !== null) {
+        const data = JSON.parse(saved);
+        if (!validPieces(data)) throw new Error('Invalid saved furniture');
+        pieces = data;
+      }
+    } catch (error) { status('Saved furniture could not be loaded. Check browser storage or import a valid backup.'); }
+    render();
+  </script>
+</body>
+</html>

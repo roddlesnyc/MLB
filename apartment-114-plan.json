@@ -1,0 +1,221 @@
+{
+  "format": "apartment-114-plan",
+  "version": 1,
+  "plan": {
+    "units": "inches",
+    "width": 441.5,
+    "depth": 273.5,
+    "accuracy": "Overall width is derived from sketch segments; interior placements are approximate and must be verified on site.",
+    "walls": [
+      [
+        0,
+        0,
+        240,
+        0
+      ],
+      [
+        280,
+        0,
+        441.5,
+        0
+      ],
+      [
+        441.5,
+        0,
+        441.5,
+        273.5
+      ],
+      [
+        441.5,
+        273.5,
+        0,
+        273.5
+      ],
+      [
+        0,
+        273.5,
+        0,
+        0
+      ],
+      [
+        86,
+        0,
+        86,
+        119
+      ],
+      [
+        0,
+        119,
+        27,
+        119
+      ],
+      [
+        62,
+        119,
+        136,
+        119
+      ],
+      [
+        175,
+        119,
+        186,
+        119
+      ],
+      [
+        186,
+        0,
+        186,
+        70
+      ],
+      [
+        186,
+        70,
+        240,
+        70
+      ],
+      [
+        240,
+        0,
+        240,
+        25
+      ],
+      [
+        240,
+        49,
+        240,
+        70
+      ],
+      [
+        186,
+        119,
+        198,
+        137
+      ],
+      [
+        211,
+        156,
+        222,
+        174
+      ],
+      [
+        222,
+        174,
+        222,
+        273.5
+      ]
+    ],
+    "openings": [
+      {
+        "name": "Bedroom window",
+        "kind": "window",
+        "x1": 51,
+        "y1": 273.5,
+        "x2": 142.5,
+        "y2": 273.5,
+        "width": 91.5
+      },
+      {
+        "name": "Living room slider",
+        "kind": "slider",
+        "x1": 241.5,
+        "y1": 273.5,
+        "x2": 317.5,
+        "y2": 273.5,
+        "width": 76
+      },
+      {
+        "name": "Living room window",
+        "kind": "window",
+        "x1": 361.5,
+        "y1": 273.5,
+        "x2": 395.5,
+        "y2": 273.5,
+        "width": 34
+      },
+      {
+        "name": "Entry door",
+        "kind": "door",
+        "x1": 240,
+        "y1": 0,
+        "x2": 280,
+        "y2": 0,
+        "width": 40
+      }
+    ],
+    "fixtures": [
+      {
+        "name": "Coat closet",
+        "x": 280,
+        "y": 0,
+        "width": 44.5,
+        "depth": 30
+      },
+      {
+        "name": "Fridge",
+        "x": 324.5,
+        "y": 0,
+        "width": 36,
+        "depth": 30
+      },
+      {
+        "name": "Counter",
+        "x": 360.5,
+        "y": 0,
+        "width": 81,
+        "depth": 24
+      },
+      {
+        "name": "Range",
+        "x": 372.5,
+        "y": 0,
+        "width": 30,
+        "depth": 24
+      },
+      {
+        "name": "Cabinets",
+        "x": 429.5,
+        "y": 24,
+        "width": 12,
+        "depth": 72
+      },
+      {
+        "name": "Island",
+        "x": 318,
+        "y": 68,
+        "width": 72.5,
+        "depth": 38
+      },
+      {
+        "name": "Shower",
+        "x": 148,
+        "y": 0,
+        "width": 38,
+        "depth": 70
+      },
+      {
+        "name": "Vanity",
+        "x": 86,
+        "y": 40,
+        "width": 20,
+        "depth": 60
+      },
+      {
+        "name": "W/D",
+        "x": 189,
+        "y": 43,
+        "width": 24,
+        "depth": 24
+      }
+    ]
+  },
+  "furniture": [
+    {
+      "id": "1796419136609-oogfkaog2ja",
+      "name": "Sofa",
+      "width": 36,
+      "depth": 90,
+      "x": 206,
+      "y": 92
+    }
+  ]
+}
