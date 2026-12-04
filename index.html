@@ -18,6 +18,18 @@
     .intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
     .intro p { margin: 0; color: #63726a; font-size: 14px; line-height: 1.5; }
     .badge { flex: none; background: #e4e9dc; color: #4a6650; border-radius: 30px; font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 9px 13px; text-transform: uppercase; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tabs button[aria-pressed="true"] { background: #365b48; color: white; border-color: #365b48; }
+    [hidden] { display: none !important; }
+    .concept { padding: 22px; }
+    .concept h2 { margin-bottom: 8px; }
+    .concept p, .concept li { color: #52635a; font-size: 14px; line-height: 1.6; }
+    .concept-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 360px); gap: 24px; align-items: start; }
+    .concept svg { min-width: 0; max-height: 700px; background: #fcfcf9; border: 1px solid #edf0ea; }
+    .concept .proposed { fill: #e8c99f; stroke: #9a7959; stroke-width: 1; }
+    .concept .dining { fill: #b7d5c3; stroke: #648873; stroke-width: 1; }
+    .concept .concept-label { fill: #354d3d; font-size: 5px; text-anchor: middle; }
+    @media (max-width: 700px) { .concept-grid { grid-template-columns: 1fr; } }
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
     .card { background: #fff; border: 1px solid #e1e4dc; border-radius: 12px; box-shadow: 0 3px 14px #233c2c08; }
     .plan-head { display: flex; align-items: center; justify-content: space-between; padding: 19px 22px; border-bottom: 1px solid #edf0ea; gap: 12px; }
@@ -82,7 +94,12 @@
       <p>Plan the possibilities. Add a piece, then drag it into place on the floor plan.</p>
       <span class="badge">Measurements in inches</span>
     </div>
-    <div class="layout">
+    <nav class="tabs" aria-label="Floor plan views">
+      <button class="button" type="button" data-view="studio" aria-pressed="true">Current plan</button>
+      <button class="button" type="button" data-view="round" aria-pressed="false">Round table for four</button>
+      <button class="button" type="button" data-view="peninsula" aria-pressed="false">Peninsula + lower table</button>
+    </nav>
+    <div class="layout" id="studio-view">
       <section class="card" aria-label="Interactive apartment floor plan">
         <div class="plan-head"><div><h2>The floor plan</h2><span class="subtle">Top-down view · approximate layout</span></div><span class="subtle">Drag furniture to move</span></div>
         <div class="canvas">
@@ -156,6 +173,39 @@
         </section>
       </aside>
     </div>
+    <section class="card concept" id="round-view" hidden>
+      <h2>Round table in place of the island</h2>
+      <div class="concept-grid">
+        <svg id="round-concept" viewBox="210 -15 245 305" role="img" aria-label="Concept plan with a 42-inch round table and four chairs in the former island area, and a sink and dishwasher on the right kitchen wall"></svg>
+        <div>
+          <p>Remove the island and put a 42″ diameter, standard-height pedestal table approximately where it was, with four ordinary chairs. The dashed outline shows the original island; the lower chair extends into the edge of the living area.</p>
+          <ul>
+            <li><strong>Sink and dishwasher stay:</strong> relocate the 30″ sink base and 24″ dishwasher to a redesigned, full-depth right-hand run. The existing drawing shows them in the island and the return as shallow cabinetry; this is a substantial change, not a simple swap.</li>
+            <li><strong>Fit is tight:</strong> on this approximate drawing the table edge is about 46½″ from the proposed return, but the chair on that side leaves only about 28½″ when shown tucked in. An occupied chair, chair pullback and the open dishwasher door need more space; cooking or loading the dishwasher while someone sits there may not work.</li>
+            <li>Confirm the corner cabinet, plumbing, dishwasher door, range and refrigerator clearances on site before committing. A 40″ round table may save a little space, but is snugger for four.</li>
+            <li>Choose a stable table and chairs that are easy to get in and out of; check that any chair arms fit under the tabletop.</li>
+          </ul>
+          <p>The diagram is a feasibility study, not a verified fit. The four chair outlines show compact 18″ footprints, not space for seated use or pulling out.</p>
+        </div>
+      </div>
+    </section>
+    <section class="card concept" id="peninsula-view" hidden>
+      <h2>Peninsula with a table-height extension</h2>
+      <div class="concept-grid">
+        <svg id="peninsula-concept" viewBox="210 -15 245 305" role="img" aria-label="Concept plan with a sink and inward-opening dishwasher in the peninsula, and an attached table-height counter with four chairs"></svg>
+        <div>
+          <p>Like your reference, the lower rectangular dining surface continues from the free end of the higher peninsula. It <strong>is the dining table</strong>, with two regular chairs on each long side. The dashed outline shows the original island for comparison; no separate round table is needed.</p>
+          <ul>
+            <li><strong>Two heights:</strong> the working peninsula is approximately 36″ high. The attached dining surface is illustrated at 60″ × 36″ and approximately 29–30″ high; provide stable support without obstructing knees or chairs.</li>
+            <li><strong>Sink and dishwasher included:</strong> both face the kitchen. The dashed box shows an approximate dishwasher door opening into the kitchen work aisle, not toward the chairs. Check plumbing, cabinetry and the actual door dimensions.</li>
+            <li><strong>Check the working aisle:</strong> this approximate sketch shows about 66″ from the back counter to the peninsula, or about 42″ with a 24″ dishwasher door open. Verify space to stand and load it, and check the range and refrigerator doors.</li>
+            <li><strong>Four chairs are a test, not a proven fit.</strong> The kitchen-side chairs sit between the table and the fridge and coat closet, so they may obstruct access when occupied or pulled out. Check the entry route and allow for chair arms, knees and people passing behind seats. The seating extends beyond the original island toward the living room.</li>
+          </ul>
+          <p>A kitchen designer and cabinetmaker should verify the measurements, the two-height joint and support before construction.</p>
+        </div>
+      </div>
+    </section>
+    <div class="notice"><strong>About the concepts:</strong> These are illustrative kitchen/living-area sketches, not measured construction layouts. The existing plan’s interior positions are approximate; the dining table, chairs and sofa are examples, not a clearance check. Before choosing, measure the space and check door and appliance swings, chair pullback, circulation and plumbing. Aim for roughly 42″ of working aisle for one cook and 36″ of clear circulation where practical; allow more for an occupied chair or someone passing behind it. Use a stable 28–30″-high table and check that any chair arms fit underneath.</div>
     <div class="notice"><strong>Planning reference, not a construction drawing.</strong> The overall width is the sum of the bottom-wall segments in the sketch. Interior wall, door, window and fixture positions are approximations, not verified measurements. The kitchen detail specifies a 117″ run, 96″ return and 72½″ × 38″ island; its cabinet layout may differ from the rough sketch. Verify all dimensions, openings, clearances and ceiling heights on site before purchasing or creating a 3D model.
       <br>Other sketch dimensions: bottom wall segments 51″, 91½″, 99″, 76″, 44″, 34″ and 46″; several interior door openings are marked 32″. The island sketch also notes a 16″ seating overhang.
       <span id="source-links"><br>Sources: <a href="New%20floorplan-%2012.2022-%20WH%20114.pdf">floor plan sketch</a> and <a href="Kitchen%20layout-%20Finch-%20114.pdf">kitchen detail</a>.</span></div>
@@ -209,6 +259,77 @@
       parent.appendChild(node);
       return node;
     }
+    const views = ['studio', 'round', 'peninsula'];
+    function showView(name) {
+      for (const view of views) {
+        $(`${view}-view`).hidden = view !== name;
+        const button = document.querySelector(`[data-view="${view}"]`);
+        button.setAttribute('aria-pressed', String(view === name));
+      }
+    }
+    document.querySelectorAll('[data-view]').forEach(button => {
+      button.addEventListener('click', () => showView(button.dataset.view));
+    });
+    function drawConcept(name) {
+      const canvas = $(`${name}-concept`);
+      canvas.replaceChildren();
+      element('rect', {x:210,y:0,width:231.5,height:273.5,fill:'#fafbf7'}, canvas);
+      plan.fixtures.filter(f => ['Coat closet','Fridge','Counter','Range'].includes(f.name)).forEach(f => {
+        element('rect', {class:'fixture',x:f.x,y:f.y,width:f.width,height:f.depth}, canvas);
+        if (f.name !== 'Counter') element('text', {class:'fixture-label',x:f.x+f.width/2,y:f.y+f.depth/2+1.5}, canvas, f.name);
+      });
+      if (name === 'round') {
+        element('rect', {class:'fixture',x:417.5,y:24,width:24,height:72}, canvas);
+        element('rect', {class:'proposed',x:417.5,y:24,width:24,height:30}, canvas);
+        element('text', {class:'concept-label',x:429.5,y:40}, canvas, 'Sink');
+        element('rect', {class:'proposed',x:417.5,y:54,width:24,height:24}, canvas);
+        element('text', {class:'concept-label',x:429.5,y:67}, canvas, 'DW 24″');
+        element('text', {class:'fixture-label',x:429.5,y:89}, canvas, 'Cabinet');
+      } else {
+        element('rect', {class:'fixture',x:429.5,y:24,width:12,height:91}, canvas);
+        element('rect', {class:'proposed',x:360,y:90,width:69.5,height:25}, canvas);
+        element('text', {class:'concept-label',x:367.75,y:104}, canvas, 'PREP');
+        element('rect', {class:'proposed',x:375.5,y:90,width:30,height:25}, canvas);
+        element('text', {class:'concept-label',x:390.5,y:104}, canvas, 'SINK');
+        element('rect', {class:'proposed',x:405.5,y:90,width:24,height:25}, canvas);
+        element('text', {class:'concept-label',x:417.5,y:104}, canvas, 'DW 24″');
+        element('rect', {x:405.5,y:66,width:24,height:24,fill:'none',stroke:'#9a7959','stroke-width':'.8','stroke-dasharray':'2 2'}, canvas);
+        element('text', {class:'fixture-label',x:417.5,y:79}, canvas, 'DW open*');
+      }
+      plan.walls.forEach(([x1,y1,x2,y2]) => element('line', {class:'wall',x1,y1,x2,y2}, canvas));
+      plan.openings.filter(o => o.kind !== 'door').forEach(o => element('line', {class:'opening',x1:o.x1,y1:o.y1,x2:o.x2,y2:o.y2}, canvas));
+      element('path', {d:'M 240 0 L 265 25 M 240 40 A 40 40 0 0 0 280 0',fill:'none',stroke:'#a7b3a7','stroke-width':'.5'}, canvas);
+      element('text', {class:'concept-label',x:260,y:38}, canvas, 'ENTRY');
+      element('text', {class:'concept-label',x:279.5,y:267}, canvas, 'SLIDER');
+      if (name === 'round') {
+        element('rect', {x:318,y:68,width:72.5,height:38,fill:'none',stroke:'#9a7959','stroke-width':'.8','stroke-dasharray':'3 2'}, canvas);
+        element('text', {class:'fixture-label',x:354,y:64}, canvas, 'Original island outline');
+        element('circle', {class:'dining',cx:350,cy:111,r:21}, canvas);
+        element('text', {class:'concept-label',x:350,y:109}, canvas, 'TABLE');
+        element('text', {class:'concept-label',x:350,y:116}, canvas, '42″ round');
+      } else {
+        element('rect', {class:'dining',x:300,y:90,width:60,height:36}, canvas);
+        element('text', {class:'concept-label',x:330,y:103}, canvas, 'DINING COUNTER');
+        element('text', {class:'concept-label',x:330,y:110}, canvas, '60″ × 36″');
+        element('text', {class:'concept-label',x:330,y:117}, canvas, '29–30″ high');
+        element('text', {class:'fixture-label',x:386,y:128}, canvas, 'PENINSULA · 36″ high');
+      }
+      const chairs = name === 'round' ? [[341,72],[341,132],[311,102],[371,102]] :
+        [[305,70],[333,70],[305,128],[333,128]];
+      chairs.forEach(([x,y]) => {
+        element('rect', {class:'dining',x,y,width:18,height:18,rx:2}, canvas);
+        element('text', {class:'concept-label',x:x+9,y:y+10}, canvas, 'chair');
+      });
+      if (name === 'peninsula') {
+        element('rect', {x:318,y:68,width:72.5,height:38,fill:'none',stroke:'#9a7959','stroke-width':'.8','stroke-dasharray':'3 2'}, canvas);
+        element('text', {class:'fixture-label',x:354,y:64}, canvas, 'Original island outline');
+      }
+      element('rect', {class:'fixture',x:403,y:174,width:36,height:84,rx:1}, canvas);
+      element('text', {class:'concept-label',x:421,y:217}, canvas, 'SOFA');
+      element('text', {class:'concept-label',x:325,y:225}, canvas, 'All locations and fit to be verified');
+    }
+    ['round','peninsula'].forEach(drawConcept);
+    showView('studio');
     function drawArchitecture() {
       plan.fixtures.forEach(f => element('rect', {class:'fixture', x:f.x, y:f.y, width:f.width, height:f.depth}, architecture));
       plan.fixtures.filter(f => f.name !== 'Counter').forEach(f => element('text', {class:'fixture-label', x:f.x+f.width/2, y:f.y+f.depth/2+1.5}, architecture, f.name));
