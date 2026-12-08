@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apartment 114 | Floor plan</title>
+  <title>Apartment 114 | Family planning</title>
   <style>
     :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #273832; background: #f3f2ed; }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    button, input, select { font: inherit; }
+    button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     header { background: #1c302a; color: #f8f6ee; padding: 27px clamp(20px, 4vw, 56px); display: flex; justify-content: space-between; align-items: end; gap: 20px; }
     .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #a7c3ad; }
@@ -51,7 +50,7 @@
     .panel p { color: #738178; font-size: 12px; line-height: 1.5; margin: 0 0 15px; }
     label { display: block; color: #52635a; font-weight: 600; font-size: 11px; margin-bottom: 6px; }
     select, input { width: 100%; border: 1px solid #dce2da; border-radius: 6px; padding: 9px; color: #263b30; background: #fff; }
-    input:focus, select:focus, button:focus-visible { outline: 2px solid #82a893; outline-offset: 2px; }
+    input:focus, select:focus, textarea:focus, button:focus-visible { outline: 2px solid #82a893; outline-offset: 2px; }
     .field { margin-top: 12px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .button { border: 1px solid #d6dfd5; border-radius: 6px; background: white; color: #344c3c; padding: 10px 12px; font-size: 12px; font-weight: 700; }
@@ -63,8 +62,44 @@
     .buttons > * { flex: 1; }
     .small-note { margin-top: 12px !important; margin-bottom: 0 !important; }
     .notice { margin-top: 20px; padding: 16px 19px; background: #f0ede3; border-left: 3px solid #b7a16d; font-size: 12px; line-height: 1.6; color: #625e4f; }
+    .timeline-target { margin: 0 0 16px; }
     .notice strong { color: #47473c; }
     .notice a { color: #395d4a; }
+    .section-heading { margin: 0 0 18px; }
+    .section-heading p { color: #63726a; line-height: 1.5; font-size: 14px; }
+    .planning-card { padding: 22px; margin-bottom: 16px; }
+    .planning-card h2 { margin-bottom: 8px; }
+    .planning-card p, .planning-card li, details { color: #52635a; font-size: 14px; line-height: 1.55; }
+    .planning-card p { margin: 0 0 14px; }
+    .planning-list { display: grid; gap: 12px; }
+    .planning-item { border: 1px solid #e1e4dc; border-radius: 8px; padding: 14px; }
+    .planning-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; align-items: end; }
+    .planning-fields .wide { grid-column: span 2; }
+    .planning-item .button { margin-top: 10px; }
+    .timeline-list { border-left: 2px solid #cbd9ce; margin-left: 8px; padding-left: 20px; }
+    .timeline-item { position: relative; border: 1px solid #e1e4dc; border-radius: 8px; padding: 0; }
+    .timeline-item::before { content: ''; position: absolute; left: -27px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: #648873; border: 2px solid #fff; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item summary { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; padding: 15px 55px 15px 15px; }
+    .timeline-item summary::before { content: '▸'; color: #648873; }
+    .timeline-item[open] summary::before { content: '▾'; }
+    .timeline-date { color: #52635a; font-size: 12px; min-width: 90px; }
+    .timeline-name { flex: 1 1 220px; }
+    .timeline-status { color: #63726a; font-size: 12px; font-weight: 400; }
+    .timeline-details { border-top: 1px solid #edf0ea; padding: 15px; }
+    .timeline-details .button { margin-top: 10px; }
+    .drag-handle { position: absolute; top: 8px; right: 9px; width: 36px; height: 36px; padding: 0; border: 1px solid #d6dfd5; border-radius: 6px; background: #fff; color: #52635a; font-size: 20px; cursor: grab; touch-action: none; }
+    .drag-handle:active { cursor: grabbing; }
+    .timeline-item.dragging { opacity: .5; }
+    .timeline-item.drop-before { box-shadow: 0 -3px 0 #648873; }
+    .timeline-item.drop-after { box-shadow: 0 3px 0 #648873; }
+    textarea { width: 100%; min-height: 120px; resize: vertical; border: 1px solid #dce2da; border-radius: 6px; padding: 9px; color: #263b30; background: white; }
+    details { border-top: 1px solid #edf0ea; padding: 14px 0; }
+    details:last-child { padding-bottom: 0; }
+    summary { cursor: pointer; color: #273832; font-weight: 700; }
+    details p { margin: 9px 0 0 !important; }
+    #planning-status { min-height: 20px; color: #627568; font-size: 12px; margin: 8px 0; }
+    @media (max-width: 500px) { .planning-fields .wide { grid-column: auto; } }
     #status { min-height: 18px; margin-top: 10px; color: #627568; font-size: 12px; }
     .wall { stroke: #344a3d; stroke-width: 2; fill: none; stroke-linecap: square; }
     .opening { stroke: #91bfc0; stroke-width: 3; }
@@ -87,9 +122,15 @@
 <body>
   <header>
     <div><div class="eyebrow">A space to make your own</div><h1>Apartment 114</h1></div>
-    <p>Floor plan &amp; furniture studio</p>
+    <p>A shared place to plan the move</p>
   </header>
   <main>
+    <nav class="tabs" aria-label="Project sections">
+      <button class="button" type="button" data-section="apartment" aria-pressed="true">Apartment</button>
+      <button class="button" type="button" data-section="timeline" aria-pressed="false">Project timeline</button>
+      <button class="button" type="button" data-section="information" aria-pressed="false">Helpful information &amp; FAQs</button>
+    </nav>
+    <div id="apartment-section">
     <div class="intro">
       <p>Plan the possibilities. Add a piece, then drag it into place on the floor plan.</p>
       <span class="badge">Measurements in inches</span>
@@ -106,17 +147,17 @@
           <svg id="plan" viewBox="-25 -28 492 332" role="group" aria-labelledby="planTitle planDescription">
             <title id="planTitle">Apartment 114 floor plan</title>
             <desc id="planDescription">Approximate apartment layout, based on the provided floor plan and kitchen detail. Furniture is movable; edit its measurements using the controls.</desc>
-            <defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M 12 0 L 0 0 0 12" fill="none" stroke="#edf0e9" stroke-width=".35"/></pattern></defs>
-            <rect x="0" y="0" width="441.5" height="273.5" fill="#fafbf7"/>
-            <rect x="0" y="0" width="441.5" height="273.5" fill="url(#grid)"/>
+            <defs><pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M 12 0 L 0 0 0 12" fill="none" stroke="#edf0e9" stroke-width=".35"></path></pattern></defs>
+            <rect x="0" y="0" width="441.5" height="273.5" fill="#fafbf7"></rect>
+            <rect x="0" y="0" width="441.5" height="273.5" fill="url(#grid)"></rect>
             <g id="architecture"></g>
             <g id="furniture"></g>
             <g aria-hidden="true">
-              <line class="dim-line" x1="0" y1="286" x2="441.5" y2="286"/>
-              <line class="dim-line" x1="0" y1="282" x2="0" y2="290"/><line class="dim-line" x1="441.5" y1="282" x2="441.5" y2="290"/>
+              <line class="dim-line" x1="0" y1="286" x2="441.5" y2="286"></line>
+              <line class="dim-line" x1="0" y1="282" x2="0" y2="290"></line><line class="dim-line" x1="441.5" y1="282" x2="441.5" y2="290"></line>
               <text class="dimension" x="220.75" y="293">36′ 9½″ overall · derived from sketch segments</text>
-              <line class="dim-line" x1="453" y1="0" x2="453" y2="273.5"/>
-              <line class="dim-line" x1="449" y1="0" x2="457" y2="0"/><line class="dim-line" x1="449" y1="273.5" x2="457" y2="273.5"/>
+              <line class="dim-line" x1="453" y1="0" x2="453" y2="273.5"></line>
+              <line class="dim-line" x1="449" y1="0" x2="457" y2="0"></line><line class="dim-line" x1="449" y1="273.5" x2="457" y2="273.5"></line>
               <text class="dimension" transform="translate(460 136.75) rotate(90)">22′ 9½″ overall</text>
               <text class="dimension" x="383" y="-10">13′ kitchen wall (sketch)</text>
               <text class="dimension" x="355" y="119">Island: 72½″ × 38″</text>
@@ -164,16 +205,16 @@
         </section>
         <section class="card panel">
           <h2>Keep your plan</h2>
-          <p>Changes save in this browser on this device. Export an HTML snapshot to share your current furniture on GitHub Pages; visitors’ edits stay on their own devices.</p>
+          <p>Changes save in this browser on this device. Export an HTML snapshot to share your furniture and planning information; visitors’ edits stay on their own devices.</p>
           <button id="export-html" class="button primary full" type="button">Export shareable HTML</button>
           <div class="buttons"><button id="export" class="button" type="button">Export JSON</button><button id="import" class="button" type="button">Import JSON</button></div>
-          <p class="small-note">To update the shared plan, export again and replace the published HTML. The source PDF links are excluded from the shared copy.</p>
-          <input id="file" type="file" accept=".json,application/json" hidden>
+          <p class="small-note">To update the shared plan, export again and replace the published HTML. The export includes contact and financial details; a public website makes them public. Source document links are excluded. JSON export contains furniture only.</p>
+          <input id="file" type="file" accept=".json,application/json" hidden="">
           <div id="status" role="status" aria-live="polite"></div>
         </section>
       </aside>
     </div>
-    <section class="card concept" id="round-view" hidden>
+    <section class="card concept" id="round-view" hidden="">
       <h2>Round table in place of the island</h2>
       <div class="concept-grid">
         <svg id="round-concept" viewBox="210 -15 245 305" role="img" aria-label="Concept plan with a 42-inch round table and four chairs in the former island area, and a sink and dishwasher on the right kitchen wall"></svg>
@@ -189,7 +230,7 @@
         </div>
       </div>
     </section>
-    <section class="card concept" id="peninsula-view" hidden>
+    <section class="card concept" id="peninsula-view" hidden="">
       <h2>Peninsula with a table-height extension</h2>
       <div class="concept-grid">
         <svg id="peninsula-concept" viewBox="210 -15 245 305" role="img" aria-label="Concept plan with a sink and inward-opening dishwasher in the peninsula, and an attached table-height counter with four chairs"></svg>
@@ -209,8 +250,80 @@
     <div class="notice"><strong>Planning reference, not a construction drawing.</strong> The overall width is the sum of the bottom-wall segments in the sketch. Interior wall, door, window and fixture positions are approximations, not verified measurements. The kitchen detail specifies a 117″ run, 96″ return and 72½″ × 38″ island; its cabinet layout may differ from the rough sketch. Verify all dimensions, openings, clearances and ceiling heights on site before purchasing or creating a 3D model.
       <br>Other sketch dimensions: bottom wall segments 51″, 91½″, 99″, 76″, 44″, 34″ and 46″; several interior door openings are marked 32″. The island sketch also notes a 16″ seating overhang.
       <span id="source-links"><br>Sources: <a href="New%20floorplan-%2012.2022-%20WH%20114.pdf">floor plan sketch</a> and <a href="Kitchen%20layout-%20Finch-%20114.pdf">kitchen detail</a>.</span></div>
+    </div>
+    <section id="timeline-section" hidden="">
+      <div class="section-heading"><h2>Project timeline</h2><p>Track the family's milestones below. Dates and dependencies need confirmation.</p></div>
+      <div class="notice timeline-target"><strong>Family target:</strong> Complete the medical review, BIMS and approval, purchase agreement and initial payment, and next payment, painting and flooring before December 31, 2026. The family hopes to schedule BIMS for December 23 at noon; it is not yet confirmed. Confirm whether the payment and renovation timing makes this target feasible.</div>
+      <div class="card planning-card">
+        <h2>Project timeline</h2>
+        <p>Drag the handle to reorder milestones. Select an item to edit it or use the move buttons.</p>
+        <div id="timeline-list" class="planning-list timeline-list"></div>
+        <button id="add-task" class="button primary full" type="button">+ Add a milestone</button>
+      </div>
+    </section>
+    <section id="information-section" hidden="">
+      <div class="section-heading"><h2>Helpful information &amp; FAQs</h2><p>Keep payment milestones, practical details and frequently asked questions together. Confirm costs, due dates and terms with the facility, advisers and contractors.</p></div>
+      <div class="card planning-card">
+        <h2>Payment schedule</h2>
+        <p>Record deposits, closing costs, renovation invoices and recurring facility charges as they become known. Amounts are for planning only; verify them against invoices and agreements.</p>
+        <p><strong>From Rob's notes, not confirmed terms:</strong> 5% at the purchase agreement, another 10% at 30–45 days, and settlement at 60 days. Confirm what starts each clock, the amounts, how any prior deposit is credited, and the final balance. The notes mention $315,000 and $265,000 and a $50,000 nonrefundable portion; their relationship and the buy-back calculation need clarification. Do not rely on these notes for payment or refund decisions.</p>
+        <div id="payment-list" class="planning-list"></div>
+        <button id="add-payment" class="button primary full" type="button">+ Add a payment</button>
+      </div>
+      <div class="card planning-card">
+        <h2>Move details</h2>
+        <p>Capture access instructions, moving arrangements and questions to follow up. Avoid account numbers, medical details and other sensitive information.</p>
+        <label for="project-notes">Family notes</label>
+        <textarea id="project-notes" placeholder="Add helpful contacts, arrangements and reminders"></textarea>
+      </div>
+      <div class="section-heading"><h2>Frequently asked questions</h2><p>Questions to guide conversations with the facility and the people helping with the move. Policies and services vary; confirm the answers directly.</p></div>
+      <div class="card planning-card">
+        <h2>Key contacts</h2>
+        <p>Keep the people helping with the sale, purchase, renovations and move close at hand. Contact details included in an exported HTML snapshot are visible to anyone who can access it.</p>
+        <p><strong>Rob Neri</strong> — Stonegates contact · 302-439-6338 · rneri@stonegates.com<br><strong>Shawn McDonnell</strong> — real estate agent for the Lewes home · 302-542-8591 (cell), 302-645-2207 (office) · shawn@jacklingo.com<br>Contact details are transcribed from the notes; verify before use.</p>
+        <div id="contact-list" class="planning-list"></div>
+        <button id="add-contact" class="button primary full" type="button">+ Add a contact</button>
+      </div>
+      <div class="card planning-card">
+        <h2>Document inventory</h2>
+        <p><strong>Shared document link:</strong> To be added.</p>
+        <p>Some documents are forms or templates; their inclusion does not mean they have been signed. Confirm the applicable versions, signers and timing. Have independent Delaware counsel review the agreements, buy-back provisions and powers of attorney before signing.</p>
+        <ul>
+          <li><strong>2026 Stonegates Residence Agreement</strong> — Proposed terms for residency, services, monthly charges, termination and the unit buy-back.</li>
+          <li><strong>Agreement of Sale – Master</strong> — Referenced in Rob's correspondence but not yet available for review; obtain the applicable version.</li>
+          <li><strong>Deed</strong> — A deed form for transferring ownership of a Stonegates unit; review the completed version and ownership details.</li>
+          <li><strong>Option to Purchase &amp; 2 POAs</strong> — Forms concerning Stonegates' buy-back option and two powers of attorney. Two versions were supplied; confirm which applies.</li>
+          <li><strong>Release of Medical Information – 2019</strong> — A release for obtaining information from the physician for Stonegates' review. Keep completed health information private.</li>
+          <li><strong>2026 Health Center Rates</strong> — A rate sheet for health center rooms and additional charges. Confirm current rates and applicable terms.</li>
+          <li><strong>Transition Assist</strong> — A list of move-management and downsizing providers; confirm services, availability and costs directly.</li>
+          <li><strong>Rob Neri</strong> — Notes on the proposed Stonegates process, payments, renovations and move.</li>
+          <li><strong>Rob Neri Questions</strong> — The family's questions and Rob's June 2026 replies about ownership, buy-back, fees and care.</li>
+          <li><strong>Shawn McDonnell</strong> — Notes on the Lewes home sale, marketing, preparation and commission discussion.</li>
+          <li><strong>New floorplan – 12.2022 – WH 114</strong> — The apartment floor-plan sketch used as a planning reference; verify measurements on site.</li>
+          <li><strong>Kitchen layout – Finch – 114</strong> — The kitchen layout detail used to inform the apartment plans.</li>
+        </ul>
+      </div>
+      <div class="card planning-card">
+        <details><summary>What is the proposed Stonegates process?</summary><p>Rob's notes describe a medical-information release and Stonegates review, followed by a BIMS interview and approval. After approval, they describe signing the purchase agreement and making the initial payment, then another payment, painting and flooring, settlement and the move. Confirm the order, approvals and dates with Rob.</p><p>The notes mention settlement at 60 days and a move in late February or March without specifying a year. In June 2026, Rob also said renovations usually take 3–4 months after signing. Confirm how these estimates fit together and coordinate the home sale with Shawn; none is guaranteed.</p></details>
+        <details><summary>What is included in the monthly fee?</summary><p>Ask for an itemized list of included services, utilities, meals, maintenance and any additional or changing charges.</p></details>
+        <details><summary>When are the deposit, purchase funds and monthly fees due?</summary><p>Request a written schedule, refund terms and payment instructions from the facility and closing professionals. Record confirmed milestones under Helpful information.</p></details>
+        <details><summary>What approvals are needed before renovating?</summary><p>Ask about permitted changes, design approval, insurance, licensed contractors, working hours and inspections before signing contracts or scheduling work.</p></details>
+        <details><summary>How should we coordinate the home sale and apartment purchase?</summary><p>Discuss timing, contingencies, closing dates and any temporary housing or storage needs with the relevant real estate and legal professionals.</p></details>
+        <details><summary>What should we know about moving day?</summary><p>Confirm the move-in date, elevator reservations, loading access, insurance requirements and who will receive deliveries. Plan for essentials to be available immediately.</p></details>
+        <details><summary>How can we make the apartment easier to use?</summary><p>Review clear walking routes, lighting, bathroom safety and furniture heights with the resident and appropriate professionals. Measure on site before purchasing or renovating.</p></details>
+        <details><summary>What support is available if needs change?</summary><p>In June 2026 Rob said residents may hire in-home help and that providers outside Stonegates' recommended companies need vetting. He described the resident, family and doctor participating in decisions, with Stonegates advising. Confirm current policies, assessment and dispute procedures, and the applicable agreement terms.</p></details>
+        <details><summary>Can the apartment be owned in a trust?</summary><p>Rob said in June 2026 that ownership could be individual or through a trust. Ask Stonegates and independent counsel to confirm the proposed ownership, trust documents, powers of attorney and any signing requirements.</p></details>
+        <details><summary>How does the buy-back work?</summary><p>Rob described a buy-back option and a depreciation cap; the supplied Residence Agreement contains a formula using the purchase price less a $50,000 nonrefundable portion. Ask Stonegates for written examples showing the purchase price, calculation base, anniversary dates, deductions and net proceeds, and have counsel review the final documents. Rob's example uses 40% of purchase price without clearly reconciling the $50,000 deduction.</p></details>
+        <details><summary>What happens to fees and the apartment after a move to health care?</summary><p>Rob described lifetime grace days and conditions under which apartment fees stop; the Residence Agreement also sets out specific conditions. Ask Stonegates to illustrate the applicable grace days, health-care charges, emptying deadline and buy-back timing in writing for the actual situation. The 2026 rate sheet may not reflect current rates.</p></details>
+        <details><summary>Is moving or storage included?</summary><p>Rob's notes say moving is not included and mention a 5 × 8 storage locker. Confirm availability, cost, and what the facility provides. The transition-assistance document lists possible vendors.</p></details>
+        <details><summary>What should we ask Shawn about selling the house?</summary><p>Confirm the listing strategy and price, proposed marketing campaign, any preparation or repairs, commission arrangements, and expected closing timing. The notes describe a 21-day marketing campaign and varying financing and cash timelines; none are guarantees.</p></details>
+        <details><summary>Can the family edit the same live plan?</summary><p>No. Edits are saved only in the current browser on this device. To share an update, export a new HTML snapshot from the Apartment tab and replace the shared copy. Other visitors’ edits do not sync.</p></details>
+      </div>
+    </section>
+    <div id="planning-status" role="status" aria-live="polite"></div>
   </main>
   <script id="shared-furniture" type="application/json" data-snapshot="">[]</script>
+  <script id="shared-planning" type="application/json"></script>
   <script>
     'use strict';
     const NS = 'http://www.w3.org/2000/svg';
@@ -252,6 +365,247 @@
     const $ = id => document.getElementById(id);
     const svg = $('plan'), architecture = $('architecture'), furnitureLayer = $('furniture');
     let pieces = [], selected = null, dragging = null;
+    const sections = ['apartment', 'timeline', 'information'];
+    function showSection(name) {
+      for (const section of sections) {
+        $(`${section}-section`).hidden = section !== name;
+        document.querySelector(`[data-section="${section}"]`).setAttribute('aria-pressed', String(section === name));
+      }
+    }
+    document.querySelectorAll('[data-section]').forEach(button => {
+      button.addEventListener('click', () => showSection(button.dataset.section));
+    });
+    const taskNames = [
+      'Arrange medical-information release and physician response',
+      'Schedule BIMS interview and confirm Stonegates approval',
+      'Review purchase and residence documents with independent counsel',
+      'Confirm price, deposits, payment dates and buy-back terms with Rob',
+      'Sign purchase agreement and arrange initial payment after approval',
+      'Discuss listing, preparation and sale timing with Shawn',
+      'Prepare and list the Lewes home',
+      'Measure apartment and finalize furniture and renovation plans',
+      'Confirm approvals and arrange paint and flooring',
+      'Arrange the next payment and confirm settlement date',
+      'Complete apartment settlement',
+      'Arrange movers, storage and move-in access',
+      'Move in and settle in',
+      'Complete home sale closing and follow-up'
+    ];
+    const defaultPlanning = {
+      tasks: taskNames.map(name => ({name, date:'', owner:'', status:'Not started', notes:''})),
+      payments: [], contacts: [],
+      notes: ''
+    };
+    const planningKey = 'apartment-114-planning-v1' + (sharedFurniture.dataset.snapshot ? '-' + sharedFurniture.dataset.snapshot : '');
+    const taskStatuses = ['Not started', 'In progress', 'Done', 'On hold'];
+    const paymentStatuses = ['Planned', 'Due', 'Paid'];
+    const taskFields = [['name','Milestone','text'], ['date','Target date','date'], ['owner','Responsible person','text'], ['status','Status','select'], ['notes','Notes / dependencies','text']];
+    const paymentFields = [['name','Payment','text'], ['date','Due date','date'], ['amount','Amount','text'], ['payee','Payee','text'], ['status','Status','select'], ['notes','Notes','text']];
+    const contactFields = [['name','Name','text'], ['role','Role / organization','text'], ['phone','Phone','tel'], ['email','Email','email'], ['notes','Notes','text']];
+    function validPlanning(data) {
+      const validRows = (rows, fields, statuses) => Array.isArray(rows) && rows.every(row =>
+        row && typeof row === 'object' && fields.every(([key]) => typeof row[key] === 'string') &&
+        (!statuses || statuses.includes(row.status)) && (!row.date || /^\d{4}-\d{2}-\d{2}$/.test(row.date)));
+      return data && typeof data.notes === 'string' &&
+        validRows(data.tasks, taskFields, taskStatuses) && validRows(data.payments, paymentFields, paymentStatuses) &&
+        (data.contacts === undefined || validRows(data.contacts, contactFields, null));
+    }
+    let planning = structuredClone(defaultPlanning);
+    function planningStatus(message) { $('planning-status').textContent = message; }
+    function savePlanning() {
+      try { localStorage.setItem(planningKey, JSON.stringify(planning)); planningStatus('Planning changes saved in this browser.'); }
+      catch (error) { planningStatus('Could not save planning changes in this browser. Export a shareable HTML snapshot to keep them.'); }
+    }
+    let taskDrag = null;
+    function clearTaskDrag() {
+      if (!taskDrag) return;
+      cancelAnimationFrame(taskDrag.scrollFrame);
+      taskDrag.card.classList.remove('dragging');
+      if (taskDrag.target) taskDrag.target.classList.remove('drop-before', 'drop-after');
+      taskDrag = null;
+    }
+    function updateTaskDropTarget(x, y) {
+      if (taskDrag.target) taskDrag.target.classList.remove('drop-before', 'drop-after');
+      const target = document.elementFromPoint(x, y)?.closest('.timeline-item');
+      taskDrag.target = target && target.parentElement === $('timeline-list') && target !== taskDrag.card ? target : null;
+      if (taskDrag.target) {
+        const rect = taskDrag.target.getBoundingClientRect();
+        taskDrag.after = y >= rect.top + rect.height / 2;
+        taskDrag.target.classList.add(taskDrag.after ? 'drop-after' : 'drop-before');
+      }
+    }
+    function scrollDuringTaskDrag() {
+      if (!taskDrag) return;
+      const y = taskDrag.y;
+      const speed = y < 60 ? -12 : y > window.innerHeight - 60 ? 12 : 0;
+      if (speed) {
+        window.scrollBy(0, speed);
+        updateTaskDropTarget(taskDrag.x, y);
+      }
+      taskDrag.scrollFrame = requestAnimationFrame(scrollDuringTaskDrag);
+    }
+    document.addEventListener('pointermove', event => {
+      if (!taskDrag || event.pointerId !== taskDrag.pointerId) return;
+      if (Math.abs(event.clientY - taskDrag.startY) < 5 && !taskDrag.moved) return;
+      if (!taskDrag.moved) taskDrag.scrollFrame = requestAnimationFrame(scrollDuringTaskDrag);
+      taskDrag.moved = true;
+      taskDrag.x = event.clientX; taskDrag.y = event.clientY;
+      taskDrag.card.classList.add('dragging');
+      updateTaskDropTarget(event.clientX, event.clientY);
+    });
+    document.addEventListener('pointerup', event => {
+      if (!taskDrag || event.pointerId !== taskDrag.pointerId) return;
+      const {card, target, after} = taskDrag;
+      if (!target) { clearTaskDrag(); return; }
+      const cards = Array.from($('timeline-list').children);
+      const from = cards.indexOf(card), targetIndex = cards.indexOf(target);
+      const to = targetIndex - (from < targetIndex ? 1 : 0) + (after ? 1 : 0);
+      clearTaskDrag();
+      if (from === to) return;
+      const [item] = planning.tasks.splice(from, 1);
+      planning.tasks.splice(to, 0, item);
+      renderPlanning(); savePlanning();
+      $(`tasks-${to}-name`).closest('details').querySelector('.drag-handle').focus();
+    });
+    document.addEventListener('pointercancel', event => {
+      if (taskDrag && event.pointerId === taskDrag.pointerId) clearTaskDrag();
+    });
+    function renderPlanningList(kind, fields, statuses) {
+      const list = $(`${{tasks:'timeline', payments:'payment', contacts:'contact'}[kind]}-list`);
+      list.replaceChildren();
+      planning[kind].forEach((item, index) => {
+        const card = document.createElement(kind === 'tasks' ? 'details' : 'div');
+        card.className = kind === 'tasks' ? 'timeline-item' : 'planning-item';
+        let updateSummary = () => {};
+        let body = card;
+        if (kind === 'tasks') {
+          const summary = document.createElement('summary');
+          const date = document.createElement('span'), name = document.createElement('span'), status = document.createElement('span');
+          let handle;
+          date.className = 'timeline-date'; name.className = 'timeline-name'; status.className = 'timeline-status';
+          updateSummary = () => {
+            date.textContent = item.date || 'Date to be set';
+            name.textContent = item.name.trim() || 'New milestone';
+            status.textContent = item.status;
+            if (handle) handle.setAttribute('aria-label', `Drag ${item.name || 'milestone'} to reorder; or expand it to use move buttons`);
+          };
+          updateSummary();
+          summary.append(date, name, status);
+          body = document.createElement('div');
+          body.className = 'timeline-details';
+          card.append(summary, body);
+          handle = document.createElement('button');
+          handle.type = 'button'; handle.className = 'drag-handle';
+          handle.textContent = '↕';
+          handle.setAttribute('aria-label', `Drag ${item.name || 'milestone'} to reorder; or expand it to use move buttons`);
+          handle.addEventListener('pointerdown', event => {
+            if (!event.isPrimary || event.button !== 0 || taskDrag) return;
+            event.preventDefault();
+            taskDrag = {pointerId:event.pointerId, card, startY:event.clientY, x:event.clientX, y:event.clientY, moved:false, target:null, after:false, scrollFrame:0};
+            handle.setPointerCapture(event.pointerId);
+          });
+          handle.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); });
+          summary.appendChild(handle);
+        }
+        const grid = document.createElement('div');
+        grid.className = 'planning-fields';
+        fields.forEach(([key, labelText, type]) => {
+          const field = document.createElement('div');
+          if (key === 'name' || key === 'notes') field.className = 'wide';
+          const label = document.createElement('label');
+          const id = `${kind}-${index}-${key}`;
+          label.htmlFor = id;
+          label.textContent = labelText;
+          const input = document.createElement(type === 'select' ? 'select' : 'input');
+          input.id = id;
+          if (type === 'select') {
+            statuses.forEach(value => {
+              const option = document.createElement('option');
+              option.value = value; option.textContent = value; input.appendChild(option);
+            });
+          } else input.type = type;
+          input.value = item[key];
+          input.addEventListener('input', () => { item[key] = input.value; updateSummary(); savePlanning(); });
+          field.append(label, input); grid.appendChild(field);
+        });
+        const remove = document.createElement('button');
+        remove.type = 'button'; remove.className = 'button';
+        remove.textContent = 'Remove';
+        const itemType = {tasks:'milestone', payments:'payment', contacts:'contact'}[kind];
+        remove.setAttribute('aria-label', `Remove ${item.name || itemType}`);
+        remove.addEventListener('click', () => {
+          if (!confirm(`Remove "${item.name || `this ${itemType}`}"?`)) return;
+          planning[kind].splice(index, 1); renderPlanning(); savePlanning();
+        });
+        body.appendChild(grid);
+        if (kind === 'tasks') {
+          const controls = document.createElement('div');
+          controls.className = 'buttons';
+          for (const [direction, offset] of [['up', -1], ['down', 1]]) {
+            const move = document.createElement('button');
+            move.type = 'button'; move.className = 'button';
+            move.textContent = `Move ${direction}`;
+            move.disabled = index + offset < 0 || index + offset >= planning.tasks.length;
+            move.setAttribute('aria-label', `Move ${item.name || 'milestone'} ${direction}`);
+            move.addEventListener('click', () => {
+              const next = index + offset;
+              [planning.tasks[index], planning.tasks[next]] = [planning.tasks[next], planning.tasks[index]];
+              renderPlanning(); savePlanning();
+              const moved = $(`tasks-${next}-name`).closest('details');
+              moved.open = true;
+              const nextButton = moved.querySelector(`[data-move="${direction}"]`);
+              if (!nextButton.disabled) nextButton.focus();
+              else moved.querySelector('summary').focus();
+            });
+            move.dataset.move = direction;
+            controls.appendChild(move);
+          }
+          body.appendChild(controls);
+        }
+        body.appendChild(remove); list.appendChild(card);
+      });
+    }
+    function renderPlanning() {
+      renderPlanningList('tasks', taskFields, taskStatuses);
+      renderPlanningList('payments', paymentFields, paymentStatuses);
+      renderPlanningList('contacts', contactFields, null);
+      $('project-notes').value = planning.notes;
+    }
+    $('add-task').addEventListener('click', () => {
+      planning.tasks.push({name:'', date:'', owner:'', status:'Not started', notes:''});
+      renderPlanning(); savePlanning();
+      $(`tasks-${planning.tasks.length - 1}-name`).closest('details').open = true;
+      $(`tasks-${planning.tasks.length - 1}-name`).focus();
+    });
+    $('add-payment').addEventListener('click', () => {
+      planning.payments.push({name:'', date:'', amount:'', payee:'', status:'Planned', notes:''});
+      renderPlanning(); savePlanning();
+      $(`payments-${planning.payments.length - 1}-name`).focus();
+    });
+    $('add-contact').addEventListener('click', () => {
+      planning.contacts.push({name:'', role:'', phone:'', email:'', notes:''});
+      renderPlanning(); savePlanning();
+      $(`contacts-${planning.contacts.length - 1}-name`).focus();
+    });
+    $('project-notes').addEventListener('input', event => { planning.notes = event.target.value; savePlanning(); });
+    try {
+      const seed = $('shared-planning').textContent;
+      if (seed) {
+        const data = JSON.parse(seed);
+        if (!validPlanning(data)) throw new Error('Invalid shared planning data');
+        planning = data;
+      }
+    } catch (error) { planningStatus('Shared planning information could not be loaded.'); }
+    try {
+      const saved = localStorage.getItem(planningKey);
+      if (saved !== null) {
+        const data = JSON.parse(saved);
+        if (!validPlanning(data)) throw new Error('Invalid saved planning data');
+        planning = data;
+      }
+    } catch (error) { planningStatus('Saved planning information could not be loaded. Check browser storage.'); }
+    if (planning.contacts === undefined) planning.contacts = [];
+    renderPlanning();
     function element(tag, attributes, parent, text) {
       const node = document.createElementNS(NS, tag);
       for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
@@ -443,12 +797,18 @@
       const seed = copy.querySelector('#shared-furniture');
       seed.dataset.snapshot = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
       seed.textContent = JSON.stringify(pieces).replace(/</g, '\\u003c');
+      copy.querySelector('#shared-planning').textContent = JSON.stringify(planning).replace(/</g, '\\u003c');
+      copy.querySelector('#timeline-list').replaceChildren();
+      copy.querySelector('#payment-list').replaceChildren();
+      copy.querySelector('#contact-list').replaceChildren();
+      copy.querySelector('#project-notes').value = '';
+      copy.querySelector('#planning-status').textContent = '';
       copy.querySelector('#architecture').replaceChildren();
       copy.querySelector('#furniture').replaceChildren();
       copy.querySelector('#status').textContent = '';
       copy.querySelector('#source-links')?.remove();
       download('<!doctype html>\n' + copy.outerHTML, 'text/html;charset=utf-8', 'index.html');
-      status('Shareable HTML exported with your current furniture.');
+      status('Shareable HTML exported with your current furniture and planning information.');
     });
     $('export').addEventListener('click', () => {
       const data = {format:'apartment-114-plan', version:1, plan, furniture:pieces};
@@ -483,5 +843,6 @@
     } catch (error) { status('Saved furniture could not be loaded. Check browser storage or import a valid backup.'); }
     render();
   </script>
-</body>
-</html>
+
+
+</body></html>
